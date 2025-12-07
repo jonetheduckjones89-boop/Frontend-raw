@@ -1,0 +1,32 @@
+"use client";
+
+import { useState } from "react";
+import { reviewPresentation } from "../api/ai";
+
+export default function ReviewPage() {
+  const [response, setResponse] = useState("");
+
+  const runReview = async () => {
+    const res = await reviewPresentation("123"); // Example patient ID
+    setResponse(res.summary);
+  };
+
+  return (
+    <div className="p-6 text-white">
+      <h1 className="text-3xl font-bold mb-4">AI Presentation Review</h1>
+
+      <button 
+        onClick={runReview} 
+        className="px-4 py-2 bg-blue-600 rounded-lg"
+      >
+        Run Review
+      </button>
+
+      {response && (
+        <div className="mt-6 p-4 bg-neutral-800 rounded-xl">
+          {response}
+        </div>
+      )}
+    </div>
+  );
+}

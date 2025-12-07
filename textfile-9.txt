@@ -1,0 +1,6 @@
+import { api } from "./client";
+
+export const reviewPresentation = async (patientId: string) => {
+  const res = await api.post(`/ai/review/${patientId}`);
+  return res.data;
+};

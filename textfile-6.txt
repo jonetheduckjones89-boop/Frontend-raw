@@ -1,0 +1,16 @@
+import { api } from "./client";
+
+export const getPatients = async () => {
+  const res = await api.get("/patients");
+  return res.data;
+};
+
+export const getPatientById = async (id: string) => {
+  const res = await api.get(`/patients/${id}`);
+  return res.data;
+};
+
+export const createPatient = async (patient: any) => {
+  const res = await api.post("/patients", patient);
+  return res.data;
+};

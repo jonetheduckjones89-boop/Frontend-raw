@@ -1,0 +1,11 @@
+import { api } from "./client";
+
+export const createMeeting = async (payload: any) => {
+  const res = await api.post("/schedule/create", payload);
+  return res.data;
+};
+
+export const getMeetings = async () => {
+  const res = await api.get("/schedule");
+  return res.data;
+};

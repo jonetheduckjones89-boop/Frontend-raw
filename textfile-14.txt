@@ -1,0 +1,21 @@
+import FileUploader from "@/components/FileUploader";
+import { getFiles } from "../api/files";
+
+export default async function FilesPage() {
+  const files = await getFiles();
+
+  return (
+    <div className="p-6 text-white">
+      <h1 className="text-3xl font-bold mb-4">Patient Files</h1>
+      <FileUploader />
+
+      <div className="mt-6 space-y-4">
+        {files.map((file: any) => (
+          <div key={file.id} className="p-4 bg-neutral-800 rounded-xl">
+            <p>{file.filename}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

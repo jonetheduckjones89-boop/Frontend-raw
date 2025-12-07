@@ -1,0 +1,9 @@
+export default function PatientCard({ patient }: any) {
+  return (
+    <div className="p-4 bg-neutral-800 rounded-xl text-white">
+      <h3 className="text-xl font-semibold">{patient.name}</h3>
+      <p>Email: {patient.email}</p>
+      <p>Phone: {patient.phone}</p>
+    </div>
+  );
+}
